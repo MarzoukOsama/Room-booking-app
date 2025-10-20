@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header">
+      <h3 class="mb-0">Add User</h3>
+    </div>
+    <div class="card-body">
+      <form action="" method="post" novalidate>
+        {{ form.hidden_tag() }}
+
+        {% set username_class = 'form-control' + (' is-invalid' if form.username.errors else '') %}
+        <div class="mb-3">
+          {{ form.username.label(class="form-label") }}
+          {{ form.username(class=username_class, placeholder="Choose a username") }}
+          {% for error in form.username.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        {% set password_class = 'form-control' + (' is-invalid' if form.password.errors else '') %}
+        <div class="mb-3">
+          {{ form.password.label(class="form-label") }}
+          {{ form.password(class=password_class, placeholder="Password") }}
+          {% for error in form.password.errors %}
+            <div class="invalid-feedback d-block">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="row">
+          {% set fullname_class = 'form-control' + (' is-invalid' if form.fullname.errors else '') %}
+          <div class="col-md-6 mb-3">
+            {{ form.fullname.label(class="form-label") }}
+            {{ form.fullname(class=fullname_class, placeholder="Full name") }}
+            {% for error in form.fullname.errors %}
+              <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          {% set position_class = 'form-control' + (' is-invalid' if form.position.errors else '') %}
+          <div class="col-md-6 mb-3">
+            {{ form.position.label(class="form-label") }}
+            {{ form.position(class=position_class, placeholder="Position / Role") }}
+            {% for error in form.position.errors %}
+              <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="row">
+          {% set teamid_class = 'form-select' + (' is-invalid' if form.teamId.errors else '') %}
+          <div class="col-md-6 mb-3">
+            {{ form.teamId.label(class="form-label") }}
+            {{ form.teamId(class=teamid_class) }}
+            {% for error in form.teamId.errors %}
+              <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+          </div>
+
+          {% set teamname_class = 'form-control' + (' is-invalid' if form.teamName.errors else '') %}
+          <div class="col-md-6 mb-3">
+            {{ form.teamName.label(class="form-label") }}
+            {{ form.teamName(class=teamname_class, placeholder="Team name (optional)") }}
+            {% for error in form.teamName.errors %}
+              <div class="invalid-feedback d-block">{{ error }}</div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+          {{ form.submit(class="btn btn-primary") }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

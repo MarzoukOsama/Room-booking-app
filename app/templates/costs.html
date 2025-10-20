@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="team-costs-report">
+    <h1>Costs accrued by teams during {{ startdate }} &ndash; {{ enddate }}:</h1>
+    <table class="costs-table" cellpadding="6" cellspacing="0" border="1" aria-describedby="table-description">
+      <caption id="table-description" style="caption-side: bottom; text-align: left; font-style: italic;">
+        Summary of total costs accrued by each team within the specified date range.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Team</th>
+          <th scope="col">Cost Accrued</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for teamcost in teamcosts %}
+          <tr>
+            <td>{{ teamcost.teamName }}</td>
+            <td>{{ "{:,.2f}".format(teamcost.total) }}</td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="2" style="text-align:center;">No cost data available for this period.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <style>
+    .team-costs-report {
+      max-width: 700px;
+      margin: 2rem auto;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      margin-bottom: 1rem;
+      font-weight: bold;
+      color: #333;
+    }
+    .costs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+    }
+    .costs-table th, .costs-table td {
+      border: 1px solid #aaa;
+      padding: 0.5rem 1rem;
+      text-align: left;
+    }
+    .costs-table th {
+      background-color: #f2f2f2;
+      font-weight: 600;
+    }
+    .costs-table tbody tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+  </style>
+{% endblock %}

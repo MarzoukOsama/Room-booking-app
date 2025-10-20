@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Check Participants</h1>
+    <form action="" method="post">
+        {{ form.hidden_tag() }}
+        
+        <div class="mb-3">
+            {{ form.ids.label(class="form-label") }}
+            {{ form.ids(class="form-control") }}
+            {% if form.ids.errors %}
+                <div class="text-danger">
+                    {% for error in form.ids.errors %}
+                        <small>{{ error }}</small>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+        
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+</div>
+{% endblock %}

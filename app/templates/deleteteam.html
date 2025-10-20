@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="delete-team-form">
+    <h1>Delete Team</h1>
+    <form action="" method="post" novalidate>
+      {{ form.hidden_tag() }}
+
+      <div class="form-group">
+        <label for="{{ form.ids.id }}">{{ form.ids.label.text }}</label>
+        {{ form.ids(class="form-control", id=form.ids.id) }}
+        {% for error in form.ids.errors %}
+          <div class="error-message">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        {{ form.submit(class="btn btn-danger w-100") }}
+      </div>
+    </form>
+  </section>
+
+  <style>
+    .delete-team-form {
+      max-width: 400px;
+      margin: 2rem auto;
+      padding: 1.5rem 2rem;
+      background: #fff8f8;
+      border: 1px solid #f5c6cb;
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      color: #b30000;
+      margin-bottom: 1.2rem;
+      text-align: center;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.45rem;
+      color: #800000;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-sizing: border-box;
+      font-size: 1rem;
+      background: #fff;
+    }
+    .error-message {
+      color: #a94442;
+      margin-top: 0.2rem;
+      font-size: 0.93rem;
+      font-weight: 500;
+    }
+    .btn-danger {
+      background-color: #d9534f;
+      border: none;
+      color: white;
+      padding: 0.6rem 0;
+      font-size: 1.09rem;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+      transition: background-color 0.3s;
+      margin-top: .5rem;
+    }
+    .btn-danger:hover {
+      background-color: #b52b27;
+    }
+    .w-100 { width: 100%; }
+  </style>
+{% endblock %}

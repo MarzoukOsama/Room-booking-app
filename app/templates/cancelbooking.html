@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="cancel-booking-section">
+    <div class="cancel-booking-card">
+      <h1>Cancel Booking</h1>
+      <form action="" method="post" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+          <label for="{{ form.ids.id }}" class="form-label">{{ form.ids.label.text }}</label>
+          {{ form.ids(class="form-control", id=form.ids.id) }}
+          {% for error in form.ids.errors %}
+            <div class="error-message">{{ error }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="form-group">
+          {{ form.submit(class="btn btn-danger btn-block") }}
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <style>
+    .cancel-booking-section {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(110deg, #fafafaff 60%, #f9f5f7 100%);
+    }
+    .cancel-booking-card {
+      max-width: 425px;
+      width: 100%;
+      background: #fff;
+      border-radius: 11px;
+      box-shadow: 0 8px 36px rgba(216, 37, 23, 0.11);
+      padding: 2.5rem 2rem 2rem 2rem;
+      border: 1.5px solid #f7b3ad;
+    }
+    h1 {
+      color: #bd2536;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 1.9rem;
+      font-size: 2rem;
+      letter-spacing: 0.7px;
+    }
+    .form-group {
+      margin-bottom: 1.35rem;
+    }
+    .form-label {
+      font-weight: 700;
+      color: #a92626;
+      margin-bottom: 0.33rem;
+      display: block;
+      font-size: 1.07rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: .5rem .9rem;
+      border-radius: 6px;
+      border: 1.2px solid #edb4b4;
+      font-size: 1rem;
+      background: #fcf8f8;
+      transition: border-color 0.18s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: #bd2536;
+      box-shadow: 0 0 0 3px rgba(189,37,54,0.08);
+    }
+    .error-message {
+      color: #c25142;
+      margin-top: 0.2rem;
+      font-size: 0.97rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .btn-danger {
+      width: 100%;
+      background: linear-gradient(90deg,#d9534f 70%, #bd2536 100%);
+      border: none;
+      color: #fff;
+      padding: 0.69rem 0;
+      font-size: 1.10rem;
+      border-radius: 7px;
+      font-weight: 700;
+      letter-spacing: 0.09rem;
+      box-shadow: 0 1px 7px rgba(189,37,54,0.12);
+      margin-top: .56rem;
+      transition: background 0.18s;
+    }
+    .btn-danger:hover {
+      background: #a92626;
+      color: #fff;
+    }
+    @media (max-width: 480px) {
+      .cancel-booking-card { padding: 1.1rem 0.39rem 1.2rem 0.39rem; }
+      h1 { font-size: 1.3rem; }
+    }
+  </style>
+{% endblock %}

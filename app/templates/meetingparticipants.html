@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="mb-0">Participants of meeting: {{meetingtitle}}</h3>
+        </div>
+        <ul class="list-group list-group-flush">
+            {% for part in participants %}
+                <li class="list-group-item">{{part}}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-4">
+  <h1 class="display-5 mb-4">Room Details</h1>
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle shadow-sm">
+      <thead class="table-light">
+        <tr>
+          <th>Room</th>
+          <th>Telephone</th>
+          <th>Projector</th>
+          <th>White Board</th>
+          <th>Price (dollar/hour)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for room in allrooms %}
+        <tr>
+          <td>{{ room.roomName }}</td>
+          <td>{{ room.tel }}</td>
+          <td>{{ room.pro }}</td>
+          <td>{{ room.wb }}</td>
+          <td>{{ room.cost }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="my-4">
+
+  <h2 class="h4 mb-3">Rooms Occupation Status on {{ date }}:</h2>
+  <div class="table-responsive">
+    <table class="table table-bordered align-middle occupation-table">
+      <thead class="table-primary">
+        <tr>
+          <th>Room</th>
+          {% for hour in hours %}
+          <th>{{ hour }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for roomoccu in roomoccus %}
+        <tr>
+          <td class="fw-bold">{{ roomoccu.roomName }}</td>
+          {% for hour in roomoccu.roomhours %}
+            {% if hour %}
+              <td class="bg-danger text-white" style="text-align:center;font-weight:bold;">X</td>
+            {% else %}
+              <td class="bg-success text-white" style="text-align:center;font-weight:bold;">O</td>
+            {% endif %}
+          {% endfor %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .occupation-table th, .occupation-table td {
+    text-align: center;
+    vertical-align: middle;
+    font-size: 1rem;
+    padding: .55rem .75rem;
+  }
+  .occupation-table td.bg-success {
+    background-color: #198754 !important;
+    color: #fff;
+    font-weight: 700;
+  }
+  .occupation-table td.bg-danger {
+    background-color: #d9534f !important;
+    color: #fff;
+    font-weight: 700;
+  }
+</style>
+{% endblock %}

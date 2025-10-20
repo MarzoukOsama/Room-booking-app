@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="book-meeting-form">
+    <h1>Book Meeting</h1>
+    <form action="" method="post" novalidate>
+      {{ form.hidden_tag() }}
+
+      {% for error in form.title.errors %}
+        <div class="error-message">{{ error }}</div>
+      {% endfor %}
+      <div class="form-group">
+        <label for="{{ form.title.id }}">{{ form.title.label.text }}</label>
+        {{ form.title(class="form-control", size=32, id=form.title.id) }}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.rooms.id }}">{{ form.rooms.label.text }}</label>
+        {{ form.rooms(class="form-control", id=form.rooms.id) }}
+        {% for error in form.rooms.errors %}
+          <div class="error-message">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.date.id }}">{{ form.date.label.text }}</label>
+        {{ form.date(class="dtpick form-control", id=form.date.id) }}
+        {% for error in form.date.errors %}
+          <div class="error-message">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.startTime.id }}">{{ form.startTime.label.text }}</label>
+        {{ form.startTime(class="form-control", id=form.startTime.id) }}
+        {% for error in form.startTime.errors %}
+          <div class="error-message">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.duration.id }}">{{ form.duration.label.text }}</label>
+        {{ form.duration(class="form-control", id=form.duration.id) }}
+        {% for error in form.duration.errors %}
+          <div class="error-message">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.participants_user.id }}">{{ form.participants_user.label.text }}</label>
+        <div class="checkbox-list">
+          {% for subfield in form.participants_user %}
+            <label class="checkbox-inline">
+              {{ subfield() }}
+              <span>{{ subfield.label.text }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        {% for error in form.participants_user.errors %}
+          <div class="error-message">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.participants_partner.id }}">{{ form.participants_partner.label.text }}</label>
+        <div class="checkbox-list">
+          {% for subfield in form.participants_partner %}
+            <label class="checkbox-inline">
+              {{ subfield() }}
+              <span>{{ subfield.label.text }}</span>
+            </label>
+          {% endfor %}
+        </div>
+        {% for error in form.participants_partner.errors %}
+          <div class="error-message">{{ error }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="form-group">
+        {{ form.submit(class="btn btn-primary") }}
+      </div>
+    </form>
+  </section>
+
+  <style>
+    .book-meeting-form {
+      max-width: 600px;
+      margin: 2rem auto;
+      padding: 1.5rem 2rem;
+      background-color: #fefefe;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.4rem;
+      color: #222;
+    }
+    input.form-control, select.form-control {
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    .checkbox-list {
+      padding: 10px 14px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      /* Remove bullets from ul/li if WTForms outputs them */
+      list-style: none;
+    }
+    .checkbox-list ul,
+    .checkbox-list li {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: #222;
+    }
+    .checkbox-inline input[type="checkbox"] {
+      margin-right: 8px;
+    }
+    .checkbox-inline span {
+      display: inline-block;
+    }
+    .error-message {
+      color: #d9534f;
+      margin-top: 0.3rem;
+      font-size: 0.875rem;
+    }
+    .btn-primary {
+      background-color: #007bff;
+      border: none;
+      color: white;
+      padding: 0.6rem 1.3rem;
+      font-size: 1.1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+  </style>
+{% endblock %}

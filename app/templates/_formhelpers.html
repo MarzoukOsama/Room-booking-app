@@ -1,0 +1,15 @@
+{% raw %}
+{% macro render_field(field, **kwargs) -%}
+<div class="field-wrapper">
+  <label for="{{ field.id }}" class="form-label">{{ field.label.text }}</label>
+  <div class="field-input">{{ field(**kwargs) }}</div>
+  {% if field.errors %}
+    <ul class="field-errors">
+    {% for error in field.errors %}
+      <li class="text-error">{{ error }}</li>
+    {% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{%- endmacro %}
+{% endraw %}
